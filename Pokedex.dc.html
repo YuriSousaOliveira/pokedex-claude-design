@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="_ds/broadsheet-cecdb9f3-bb55-4430-8e2d-3e6449544059/styles.css">
+<script src="_ds/broadsheet-cecdb9f3-bb55-4430-8e2d-3e6449544059/_ds_bundle.js"></script>
+<style>
+  body { margin: 0; background-color: var(--color-bg); color: var(--color-text); transition: background-color .35s ease, color .35s ease;
+    background-image: radial-gradient(var(--color-neutral-300) 0.6px, transparent 0.6px); background-size: 20px 20px; }
+  :root { --radius-sm: 8px; --radius-md: 16px; --radius-lg: 24px; }
+  .card { transition: box-shadow .2s ease, transform .2s ease, border-color .2s ease; }
+  .tag { border-radius: 999px; padding: 4px 12px; }
+  .btn { border-radius: 999px; }
+  .input { border-radius: 14px; }
+  a { color: var(--color-accent-700); text-decoration: none; }
+  a:hover { color: var(--color-accent-2); }
+  input.input::placeholder { opacity: .5; }
+  [data-tema="noite"] {
+    --color-bg: #191817;
+    --color-surface: #232120;
+    --color-text: #f4f1ee;
+    --color-divider: rgba(244,241,238,.20);
+    --color-neutral-100: #232120;
+    --color-neutral-200: #2c2a29;
+    --color-neutral-300: #3d3a38;
+    --color-neutral-400: #57534f;
+    --color-neutral-500: #7d7979;
+    --color-neutral-600: #a9a4a0;
+    --color-neutral-700: #cac5c1;
+    --color-neutral-800: #e3dedb;
+    --color-neutral-900: #f4f1ee;
+    --color-accent: #4cc3e8;
+    --color-accent-100: #1d2f36;
+    --color-accent-200: #23414c;
+    --color-accent-600: #74d3f0;
+    --color-accent-700: #9adff4;
+    --color-accent-800: #bfe9f9;
+    --color-accent-900: #e4f7ff;
+    --color-accent-2: #ff5f9e;
+    --color-accent-2-100: #38202b;
+    --color-accent-2-200: #4a2634;
+    --color-accent-2-700: #ff9dc2;
+    --color-accent-2-800: #ffcbdd;
+    --color-accent-2-900: #ffe6ee;
+  }
+</style>
+</helmet>
+
+<div style="width:100%;box-sizing:border-box;min-height:100vh;display:flex;flex-direction:column;padding:var(--space-4) var(--space-6) var(--space-4)">
+
+  <div class="card elev-sm" style="padding:var(--space-3) var(--space-6);margin-bottom:var(--space-4);display:flex;flex-direction:row;justify-content:space-between;align-items:center;gap:var(--space-4);flex-wrap:wrap;border:1px solid var(--color-neutral-300)">
+    <span style="display:flex;align-items:center;gap:var(--space-3);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase">
+      <span style="display:flex;align-items:center">
+        <span style="width:15px;height:15px;border-radius:50%;border:3px solid var(--color-accent-2);display:inline-block"></span>
+        <span style="width:15px;height:15px;border-radius:50%;border:3px solid var(--color-accent);display:inline-block;margin-left:-10px"></span>
+      </span>
+      Instituto de Pesquisa Pokémon
+    </span>
+    <span style="display:flex;align-items:center;gap:var(--space-4);flex-wrap:wrap">
+      <button class="btn btn-primary" onClick="{{ abrirJogo }}" style="font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;padding:8px 18px">Quem é esse Pokémon?</button>
+      <span style="display:flex;align-items:center;gap:var(--space-2)">
+        <span style="font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--color-neutral-600)">{{ temaLabel }}</span>
+        <span role="switch" tabindex="0" aria-label="Alternar edição diurna e noturna" onClick="{{ toggleTema }}" style="{{ switchTrack }}">
+          <span style="{{ switchKnob }}"></span>
+        </span>
+      </span>
+    </span>
+  </div>
+
+  <div class="card elev-md" style="padding:var(--space-6);margin-bottom:var(--space-6);border:1px solid var(--color-neutral-300);position:relative;overflow:hidden">
+    <div style="position:absolute;inset:0;background:linear-gradient(115deg,var(--color-accent-100) 0%,transparent 55%);pointer-events:none"></div>
+    <div style="position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,26ch);gap:var(--space-6);align-items:end">
+      <div>
+        <div style="border-top:5px solid var(--color-text);width:120px;margin-bottom:var(--space-2)"></div>
+        <h1 style="font-family:var(--font-heading);font-size:clamp(3rem,9vw,6.5rem);line-height:.86;margin:0;letter-spacing:-.035em">A Poké<span style="color:var(--color-accent-2)">dex</span></h1>
+        <div style="display:flex;gap:var(--space-2);margin-top:var(--space-3);flex-wrap:wrap">
+          <span class="tag tag-accent">{{ totalLabel }}</span>
+          <span class="tag tag-outline">9 gerações</span>
+          <span class="tag tag-outline">Dados ao vivo · PokéAPI</span>
+        </div>
+      </div>
+      <p style="font-size:1rem;line-height:1.55;margin:0;color:var(--color-neutral-700);text-wrap:pretty;border-left:2px solid var(--color-accent-2);padding-left:var(--space-3)">Registro nacional completo. Busque, filtre por geração ou tipo e siga a cadeia evolutiva de um exemplar ao outro — cada relatório traz treinadores conhecidos, jogos e estatísticas.</p>
+    </div>
+  </div>
+
+  <sc-if value="{{ error }}">
+    <p style="font-size:1.1rem;font-style:italic;color:var(--color-accent-2);margin-bottom:var(--space-6)">{{ error }}</p>
+  </sc-if>
+
+  <div style="display:grid;grid-template-columns:340px minmax(0,1fr);gap:var(--space-4);align-items:stretch;flex:1 1 auto;min-height:0">
+
+    <aside class="card elev-sm" style="position:sticky;top:var(--space-4);display:flex;flex-direction:column;gap:var(--space-3);max-height:calc(100vh - var(--space-8));overflow-y:auto;align-self:stretch;padding:var(--space-4);border:1px solid var(--color-neutral-300)">
+      <div style="display:flex;align-items:center;gap:var(--space-2);font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--color-neutral-600)">
+        <span style="width:9px;height:9px;background:var(--color-accent-2);display:inline-block"></span> O índice
+      </div>
+
+      <div class="field" style="margin:0">
+        <label for="busca">Buscar</label>
+        <input class="input" id="busca" type="search" placeholder="nome, número ou tipo" onInput="{{ onSearch }}">
+      </div>
+
+      <div>
+        <div style="font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--color-neutral-600);margin-bottom:var(--space-2)">Geração</div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px">
+          <sc-for list="{{ gens }}" as="g" hint-placeholder-count="10">
+            <button class="{{ g.cls }}" onClick="{{ g.pick }}" style="padding:4px 9px;font-size:.8rem">{{ g.short }}</button>
+          </sc-for>
+        </div>
+      </div>
+
+      <div>
+        <div style="font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--color-neutral-600);margin-bottom:var(--space-2)">Raridade</div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px">
+          <sc-for list="{{ raridades }}" as="r" hint-placeholder-count="3">
+            <button class="{{ r.cls }}" onClick="{{ r.pick }}" style="padding:4px 9px;font-size:.8rem">{{ r.label }}</button>
+          </sc-for>
+        </div>
+      </div>
+
+      <div>
+        <div style="font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--color-neutral-600);margin-bottom:var(--space-2)">Tipo</div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px">
+          <sc-for list="{{ types }}" as="t" hint-placeholder-count="19">
+            <button class="{{ t.cls }}" onClick="{{ t.pick }}" style="padding:4px 9px;font-size:.8rem">{{ t.label }}</button>
+          </sc-for>
+        </div>
+      </div>
+
+      <div style="display:flex;justify-content:space-between;align-items:baseline;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--color-neutral-600);border-top:1px solid var(--color-neutral-300);border-bottom:1px solid var(--color-neutral-300);padding:var(--space-2) 0">
+        <span>{{ count }} registros</span>
+        <span style="color:var(--color-accent-2)">Nº {{ sel.numStr }} aberto</span>
+      </div>
+
+      <sc-if value="{{ empty }}">
+        <p style="font-size:1rem;font-style:italic;color:var(--color-neutral-700);margin:0">Nada encontrado. Tente outro nome, número ou tipo.</p>
+      </sc-if>
+
+      <div style="display:flex;flex-direction:column;padding-right:var(--space-1)">
+        <sc-for list="{{ results }}" as="p" hint-placeholder-count="14">
+          <div onClick="{{ p.open }}" style="{{ p.rowStyle }}" style-hover="background:var(--color-accent-100);border-left-color:var(--color-accent)">
+            <span style="width:34px;height:34px;border-radius:50%;background:var(--color-neutral-100);border:1px solid var(--color-neutral-300);display:flex;align-items:center;justify-content:center;flex:none;overflow:hidden">
+              <img src="{{ p.sprite }}" alt="{{ p.name }}" width="40" height="40" loading="lazy" style="image-rendering:pixelated;display:block">
+            </span>
+            <div style="min-width:0;flex:1">
+              <div style="font-size:1rem;line-height:1.2;font-weight:600;font-family:var(--font-heading)">{{ p.name }}</div>
+              <div style="font-size:.72rem;color:var(--color-neutral-600);letter-spacing:.04em">{{ p.typeText }}</div>
+            </div>
+            <span style="font-size:.72rem;color:var(--color-neutral-500);font-variant-numeric:tabular-nums">{{ p.numStr }}</span>
+          </div>
+        </sc-for>
+        <sc-if value="{{ hasMore }}">
+          <button class="btn btn-ghost btn-block" onClick="{{ showMore }}" style="margin-top:var(--space-2)">Mostrar mais</button>
+        </sc-if>
+      </div>
+    </aside>
+
+    <main style="display:flex;flex-direction:column;gap:var(--space-4);min-width:0">
+
+      <div class="card elev-md" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:var(--space-6);padding:var(--space-6);border:1px solid var(--color-neutral-300);position:relative;overflow:hidden">
+      <div style="position:relative;min-width:0;z-index:1">
+      <div style="font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--color-accent-700)">Relatório de campo · Nº {{ sel.numStr }} · {{ sel.gen }}</div>
+      <div style="position:relative">
+        <h2 style="position:relative;font-family:var(--font-heading);font-size:clamp(2rem,4.4vw,3.5rem);line-height:1;margin:var(--space-2) 0 var(--space-1);letter-spacing:-.03em">{{ sel.name }}</h2>
+      </div>
+      <div style="font-size:1.05rem;font-style:italic;color:var(--color-neutral-700);margin-bottom:var(--space-3)">{{ sel.categoria }}</div>
+
+      <div style="display:flex;flex-wrap:wrap;gap:var(--space-2);margin-bottom:var(--space-4)">
+        <sc-for list="{{ sel.tags }}" as="t" hint-placeholder-count="2">
+          <span class="{{ t.cls }}">{{ t.label }}</span>
+        </sc-for>
+      </div>
+
+      <p style="font-size:1.35rem;line-height:1.45;max-width:44ch;margin:0 0 var(--space-1);text-wrap:pretty">{{ sel.desc }}</p>
+      <div style="font-size:.75rem;font-style:italic;color:var(--color-neutral-600);margin-bottom:var(--space-4)">{{ sel.nota }}</div>
+
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:var(--space-2)">
+        <div style="border:1px solid var(--color-neutral-300);border-radius:var(--radius-md);padding:var(--space-2) var(--space-3)">
+          <div style="font-size:.65rem;letter-spacing:.16em;text-transform:uppercase;color:var(--color-neutral-600)">Altura</div>
+          <div style="font-family:var(--font-heading);font-size:1.3rem">{{ sel.altura }}</div>
+        </div>
+        <div style="border:1px solid var(--color-neutral-300);border-radius:var(--radius-md);padding:var(--space-2) var(--space-3)">
+          <div style="font-size:.65rem;letter-spacing:.16em;text-transform:uppercase;color:var(--color-neutral-600)">Peso</div>
+          <div style="font-family:var(--font-heading);font-size:1.3rem">{{ sel.peso }}</div>
+        </div>
+        <div style="border:1px solid var(--color-neutral-300);border-radius:var(--radius-md);padding:var(--space-2) var(--space-3)">
+          <div style="font-size:.65rem;letter-spacing:.16em;text-transform:uppercase;color:var(--color-neutral-600)">Geração</div>
+          <div style="font-family:var(--font-heading);font-size:1.3rem">{{ sel.gen }}</div>
+        </div>
+      </div>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:var(--space-3);position:relative;z-index:1">
+        <div style="border:1px solid var(--color-neutral-300);border-radius:var(--radius-md);background:var(--color-accent-100);padding:var(--space-3);position:relative;overflow:hidden">
+          <span style="position:absolute;left:var(--space-2);top:0;font-family:var(--font-heading);font-size:2.4rem;line-height:1;color:var(--color-neutral-500);letter-spacing:-.03em;pointer-events:none;user-select:none;opacity:.6">{{ sel.numStr }}</span>
+          <div role="img" aria-label="{{ sel.name }}" style="{{ plate.wrap }}"></div>
+        </div>
+        <div style="font-size:.75rem;line-height:1.4;color:var(--color-neutral-700);text-wrap:pretty">{{ sel.name }} — exemplar nº {{ sel.numStr }} do registro nacional.</div>
+        <div style="display:flex;flex-direction:column;gap:6px">
+          <button class="btn btn-secondary btn-block" onClick="{{ goPrev }}">← {{ prevName }}</button>
+          <button class="btn btn-secondary btn-block" onClick="{{ goNext }}">{{ nextName }} →</button>
+          <button class="btn btn-primary btn-block" onClick="{{ goRandom }}">Exemplar ao acaso</button>
+        </div>
+      </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:var(--space-4);align-items:stretch;flex:1 1 auto;grid-auto-rows:minmax(min-content,1fr)">
+
+      <div class="card elev-sm" style="padding:var(--space-4);border:1px solid var(--color-neutral-300)">
+      <div style="display:flex;align-items:center;gap:var(--space-2);font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--color-neutral-600);border-bottom:1px solid var(--color-neutral-300);padding-bottom:var(--space-2);margin-bottom:var(--space-3)"><span style="width:8px;height:8px;background:var(--color-accent);display:inline-block"></span>Estatísticas-base</div>
+      <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:var(--space-6);max-width:44ch">
+        <sc-for list="{{ sel.stats }}" as="s" hint-placeholder-count="6">
+          <div style="display:grid;grid-template-columns:12ch 1fr 4ch;align-items:center;gap:var(--space-3)">
+            <span style="font-size:.85rem;color:var(--color-neutral-700)">{{ s.label }}</span>
+            <span style="height:5px;background:var(--color-neutral-200);display:block">
+              <span style="{{ s.bar }}"></span>
+            </span>
+            <span style="font-size:.85rem;text-align:right;font-variant-numeric:tabular-nums">{{ s.value }}</span>
+          </div>
+        </sc-for>
+      </div>
+
+      </div>
+
+      <div class="card elev-sm" style="padding:var(--space-4);border:1px solid var(--color-neutral-300)">
+      <div style="display:flex;align-items:center;gap:var(--space-2);font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--color-neutral-600);border-bottom:1px solid var(--color-neutral-300);padding-bottom:var(--space-2);margin-bottom:var(--space-3)"><span style="width:8px;height:8px;background:var(--color-accent-2);display:inline-block"></span>Cadeia evolutiva — ligação direta</div>
+      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-2)">
+        <sc-for list="{{ sel.chain }}" as="c" hint-placeholder-count="3">
+          <div style="display:flex;align-items:center;gap:var(--space-3)">
+            <div onClick="{{ c.open }}" style="cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;padding:var(--space-2);border-radius:var(--radius-md)" style-hover="background:var(--color-accent-100)">
+              <img src="{{ c.sprite }}" alt="{{ c.name }}" width="72" height="72" loading="lazy" style="image-rendering:pixelated;display:block">
+              <span style="font-size:.9rem;font-weight:600;border-bottom:{{ c.rule }}">{{ c.name }}</span>
+              <span style="font-size:.7rem;color:var(--color-neutral-600)">Nº {{ c.numStr }}</span>
+            </div>
+            <sc-if value="{{ c.arrow }}">
+              <span style="font-size:1.4rem;color:var(--color-accent)">→</span>
+            </sc-if>
+          </div>
+        </sc-for>
+      </div>
+
+      </div>
+
+      <div class="card elev-sm" style="padding:var(--space-4);border:1px solid var(--color-neutral-300)">
+        <div style="display:flex;align-items:center;gap:var(--space-2);font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--color-neutral-600);border-bottom:1px solid var(--color-neutral-300);padding-bottom:var(--space-2);margin-bottom:var(--space-3)"><span style="width:8px;height:8px;background:var(--color-accent-2);display:inline-block"></span>Treinadores conhecidos</div>
+        <ul style="margin:0;padding-left:1.1em;font-size:1.05rem;line-height:1.7">
+          <sc-for list="{{ sel.trainers }}" as="tr" hint-placeholder-count="2">
+            <li>{{ tr.label }}</li>
+          </sc-for>
+        </ul>
+      </div>
+
+      <div class="card elev-sm" style="padding:var(--space-4);border:1px solid var(--color-neutral-300)">
+        <div style="display:flex;align-items:center;gap:var(--space-2);font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--color-neutral-600);border-bottom:1px solid var(--color-neutral-300);padding-bottom:var(--space-2);margin-bottom:var(--space-3)"><span style="width:8px;height:8px;background:var(--color-accent);display:inline-block"></span>Jogos em que participa</div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px">
+          <sc-for list="{{ sel.games }}" as="g" hint-placeholder-count="4">
+            <span class="tag tag-neutral">{{ g.label }}</span>
+          </sc-for>
+        </div>
+      </div>
+
+      <div class="card elev-sm" style="padding:var(--space-4);border:1px solid var(--color-neutral-300)">
+        <div style="display:flex;align-items:center;gap:var(--space-2);font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--color-neutral-600);border-bottom:1px solid var(--color-neutral-300);padding-bottom:var(--space-2);margin-bottom:var(--space-3)"><span style="width:8px;height:8px;background:var(--color-accent);display:inline-block"></span>Ver também — mesma linhagem de tipo</div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px">
+          <sc-for list="{{ sel.related }}" as="r" hint-placeholder-count="5">
+            <span class="tag tag-outline" onClick="{{ r.open }}" style="cursor:pointer" style-hover="border-color:var(--color-accent-2);color:var(--color-accent-2)">{{ r.name }}</span>
+          </sc-for>
+        </div>
+      </div>
+
+      </div>
+    </main>
+  </div>
+
+  <sc-if value="{{ jogoAberto }}">
+    <div class="dialog-backdrop" onClick="{{ fecharJogo }}" style="position:fixed;inset:0;display:flex;align-items:flex-start;justify-content:center;padding:var(--space-4);z-index:50;overflow-y:auto">
+      <div class="dialog elev-lg" onClick="{{ pararPropagacao }}" style="width:min(520px,100%);border:1px solid var(--color-neutral-300);padding:var(--space-4) var(--space-6) var(--space-6);margin:auto;max-height:calc(100vh - var(--space-8));overflow-y:auto">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:var(--space-3)">
+          <span style="font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--color-accent-2)">Hora do desafio</span>
+          <span style="display:flex;align-items:center;gap:var(--space-2)">
+            <button class="btn btn-ghost" onClick="{{ alternarSom }}" style="font-size:.75rem">{{ somLabel }}</button>
+            <button class="btn btn-ghost" onClick="{{ fecharJogo }}" style="font-size:.8rem">Fechar ✕</button>
+          </span>
+        </div>
+        <h3 class="dialog-title" style="font-family:var(--font-heading);font-size:2rem;line-height:1.05;margin:0">Quem é esse Pokémon?</h3>
+
+        <div style="background:var(--color-accent-100);border-radius:var(--radius-md);padding:var(--space-4);display:flex;justify-content:center">
+          <div style="width:min(200px,42vh)">
+            <div role="img" aria-label="Silhueta misteriosa" style="{{ jogo.silhueta }}"></div>
+          </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-2)">
+          <sc-for list="{{ jogo.opcoes }}" as="o" hint-placeholder-count="4">
+            <button class="{{ o.cls }}" onClick="{{ o.escolher }}" style="margin-top:0">{{ o.label }}</button>
+          </sc-for>
+        </div>
+
+        <sc-if value="{{ jogo.respondido }}">
+          <div style="display:flex;flex-direction:column;gap:var(--space-2)">
+            <div style="font-family:var(--font-heading);font-size:1.35rem">{{ jogo.veredito }}</div>
+            <div style="display:flex;gap:var(--space-2);flex-wrap:wrap">
+              <button class="btn btn-primary" onClick="{{ jogo.proxima }}" style="margin-top:0">Próximo</button>
+              <button class="btn btn-secondary" onClick="{{ jogo.verNoRelatorio }}" style="margin-top:0">Ver relatório</button>
+            </div>
+          </div>
+        </sc-if>
+
+        <div style="font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--color-neutral-600);border-top:1px solid var(--color-neutral-300);padding-top:var(--space-2)">{{ placar }}</div>
+      </div>
+    </div>
+  </sc-if>
+
+  <div style="margin-top:var(--space-4);border-top:1px solid var(--color-neutral-300);padding-top:var(--space-3);font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--color-neutral-600);display:flex;justify-content:space-between;flex-wrap:wrap;gap:var(--space-3)">
+    <span>Fim do caderno · Registro nacional</span>
+    <span>Dados: PokéAPI</span>
+  </div>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;tratamentoDaImagem&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;limpa&quot;,&quot;halftone&quot;],&quot;default&quot;:&quot;limpa&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Impressão&quot;}}">
+const API = "https://pokeapi.co/api/v2/";
+
+const PT_TYPE = { normal:"Normal", fighting:"Lutador", flying:"Voador", poison:"Veneno", ground:"Terra", rock:"Pedra", bug:"Inseto", ghost:"Fantasma", steel:"Aço", fire:"Fogo", water:"Água", grass:"Grama", electric:"Elétrico", psychic:"Psíquico", ice:"Gelo", dragon:"Dragão", dark:"Sombrio", fairy:"Fada" };
+
+const GENS = [
+  { n: 1, label: "I · Kanto", from: 1, to: 151 },
+  { n: 2, label: "II · Johto", from: 152, to: 251 },
+  { n: 3, label: "III · Hoenn", from: 252, to: 386 },
+  { n: 4, label: "IV · Sinnoh", from: 387, to: 493 },
+  { n: 5, label: "V · Unova", from: 494, to: 649 },
+  { n: 6, label: "VI · Kalos", from: 650, to: 721 },
+  { n: 7, label: "VII · Alola", from: 722, to: 809 },
+  { n: 8, label: "VIII · Galar", from: 810, to: 905 },
+  { n: 9, label: "IX · Paldea", from: 906, to: 1025 }
+];
+
+const TRAINERS = {
+  "Ash Ketchum, de Pallet (anime)": ["pikachu","bulbasaur","charmander","charmeleon","charizard","squirtle","butterfree","pidgeotto","pidgeot","kingler","muk","tauros","primeape","lapras","snorlax","bayleef","totodile","cyndaquil","sceptile","torkoal","corphish","swellow","staraptor","infernape","buizel","gible","torterra","pignite","oshawott","snivy","krookodile","greninja","hawlucha","noivern","talonflame","goodra","rowlet","incineroar","lycanroc","melmetal","dragonite","gengar","sirfetchd","lucario","dracovish"],
+  "Misty, líder de Cerulean": ["staryu","starmie","psyduck","goldeen","horsea","togepi","gyarados"],
+  "Brock, líder de Pewter": ["onix","geodude","zubat","vulpix","crobat","steelix","sudowoodo","marshtomp","croagunk"],
+  "Gary Carvalho, o rival": ["eevee","blastoise","arcanine","nidoking","pidgeot","alakazam","rhydon","exeggutor","umbreon","electivire"],
+  "Jessie, Equipe Rocket": ["ekans","arbok","lickitung","wobbuffet","seviper","yanmega","mimikyu"],
+  "James, Equipe Rocket": ["koffing","weezing","victreebel","growlithe","cacnea","carnivine","inkay","morpeko"],
+  "Equipe Rocket (o gato falante)": ["meowth"],
+  "Tenente Surge, líder de Vermilion": ["raichu","voltorb","magneton"],
+  "Erika, líder de Celadon": ["tangela","weepinbell","gloom","vileplume"],
+  "Koga e Janine, Fuchsia": ["koffing","weezing","venonat","muk","grimer","ariados","crobat"],
+  "Sabrina, líder de Saffron": ["abra","kadabra","alakazam","mr-mime","venomoth","espeon"],
+  "Blaine, Ilha Cinnabar": ["growlithe","ponyta","rapidash","arcanine","ninetales","magmar"],
+  "Giovanni, chefe da Equipe Rocket": ["rhyhorn","rhydon","dugtrio","nidoqueen","nidoking","persian","kangaskhan","mewtwo"],
+  "Lorelei, Elite dos Quatro": ["dewgong","cloyster","slowbro","jynx","lapras"],
+  "Bruno, Elite dos Quatro": ["onix","hitmonchan","hitmonlee","machamp"],
+  "Agatha, Elite dos Quatro": ["gengar","golbat","haunter","arbok"],
+  "Lance, Mestre Dragão": ["dragonair","dragonite","gyarados","aerodactyl","charizard","salamence"],
+  "Red, campeão de Kanto (jogos)": ["pikachu","venusaur","charizard","blastoise","snorlax","lapras","espeon"],
+  "Prof. Carvalho, laboratório de Pallet": ["ditto","porygon","chansey"],
+  "May, coordenadora de Hoenn": ["torchic","combusken","blaziken","beautifly","skitty","munchlax","glaceon","venusaur"],
+  "Dawn, coordenadora de Sinnoh": ["piplup","buneary","pachirisu","mamoswine","togekiss","quilava"],
+  "Iris, campeã de Unova": ["axew","haxorus","excadrill","dragonite","emolga","hydreigon"],
+  "Serena, de Kalos": ["fennekin","braixen","delphox","pancham","sylveon"],
+  "Cynthia, campeã de Sinnoh": ["garchomp","spiritomb","lucario","milotic","togekiss","roserade","glaceon"],
+  "Steven Stone, campeão de Hoenn": ["metagross","beldum","skarmory","aggron","cradily","armaldo"],
+  "Wallace, campeão de Hoenn": ["milotic","ludicolo","whiscash","gyarados"],
+  "N, rei da Equipe Plasma": ["zekrom","reshiram","zorua","darmanitan","archeops","carracosta"],
+  "Leon, campeão de Galar": ["charizard","dragapult","aegislash","haxorus","seismitoad","rillaboom","mr-rime","inteleon","cinderace"],
+  "Hop, de Galar": ["wooloo","dubwool","zamazenta","corviknight","cramorant","rillaboom","cinderace","inteleon"],
+  "Gladion, da Fundação Æther": ["silvally","type-null","umbreon","lucario","zoroark","crobat"],
+  "Nemona, de Paldea": ["pawmi","lycanroc","goodra","dudunsparce","orthworm","meowscarada","skeledirge","quaquaval"]
+};
+
+const KANTO = `1|Semente|Carrega no dorso o bulbo que cresce com a luz do sol.
+2|Semente|Quando o botão incha, ele para de andar para tomar sol.
+3|Semente|A flor libera um aroma que acalma quem estiver por perto.
+4|Lagarto|A chama da cauda revela seu estado de ânimo.
+5|Chama|Balança a cauda ardente quando encontra um oponente forte.
+6|Chama|Cospe fogo quente o bastante para derreter pedra.
+7|Tartaruguinha|Esconde-se no casco e dispara jatos d'água.
+8|Tartaruga|A cauda peluda é sinal de idade avançada.
+9|Casco|Os canhões nas costas perfuram chapas de aço.
+10|Verme|As antenas soltam um cheiro forte de defesa.
+11|Casulo|A casca é dura, mas o corpo por dentro é macio.
+12|Borboleta|Encontra mel de flores a dez quilômetros.
+13|Larva|O ferrão da cabeça é venenoso.
+14|Casulo|Quase imóvel, prepara-se por dentro para evoluir.
+15|Vespa Venenosa|Ataca em enxame quando o ninho é perturbado.
+16|Passarinho|Levanta areia batendo as asas para se defender.
+17|Pássaro|Sobrevoa o território em busca de presas.
+18|Pássaro|Voa a velocidades próximas às do som.
+19|Rato|Os dentes crescem sem parar a vida toda.
+20|Rato|Rói concreto e blocos com facilidade.
+21|Passarinho|Grita alto para chamar bandos inteiros.
+22|Bico|O bico longo alcança presas na terra e na água.
+23|Cobra|Enrola-se em galhos para descansar e emboscar.
+24|Naja|O padrão do peito assusta até veteranos.
+25|Rato|Guarda eletricidade nas bochechas vermelhas.
+26|Rato|Descarrega pela cauda para não sobrecarregar.
+27|Rato da Areia|Enrola-se em bola quando ameaçado.
+28|Rato Espinho|Os espinhos das costas são garras endurecidas.
+29|Espinho Venenoso|Os pequenos chifres soltam veneno ao toque.
+30|Espinho Venenoso|Recolhe os espinhos perto dos filhotes.
+31|Perfurante|As escamas duras funcionam como armadura.
+32|Espinho Venenoso|As orelhas grandes captam qualquer som.
+33|Espinho Venenoso|Irritadiço, ataca com o chifre endurecido.
+34|Perfurante|Um golpe de cauda derruba uma torre de metal.
+35|Fada|Reúne-se em noites de lua cheia para dançar.
+36|Fada|Ouve um alfinete cair a um quilômetro.
+37|Raposa|Nasce com uma cauda que se divide ao crescer.
+38|Raposa|Dizem que vive mil anos.
+39|Balão|Canta até o oponente adormecer.
+40|Balão|Enche-se de ar para parecer maior.
+41|Morcego|Sem olhos, enxerga por ultrassom.
+42|Morcego|Suga sangue até não conseguir mais voar.
+43|Erva Daninha|Planta-se no solo à noite para absorver o luar.
+44|Erva Daninha|O néctar fedorento afasta predadores.
+45|Flor|Tem as maiores pétalas do mundo, cheias de pólen.
+46|Cogumelo|Os cogumelos das costas controlam o hospedeiro.
+47|Cogumelo|O fungo tomou conta do inseto por completo.
+48|Inseto Verme|Os olhos compostos enxergam no escuro.
+49|Mariposa Venenosa|As escamas das asas espalham pó tóxico.
+50|Toupeira|Vive sob a terra e afofa o solo das plantações.
+51|Toupeira|Trigêmeos que cavam a oitenta por hora.
+52|Gato Arranhão|Adora moedas e objetos redondos brilhantes.
+53|Gato Elegante|A joia da testa é sinal de linhagem nobre.
+54|Pato|A dor de cabeça constante libera poderes psíquicos.
+55|Pato|Nada com elegância e velocidade impressionantes.
+56|Macaco Porco|Perde a paciência sem qualquer motivo.
+57|Macaco Porco|Persegue o alvo enquanto estiver furioso.
+58|Cachorro|Leal, late alto contra qualquer estranho.
+59|Lendário|Corre dez mil quilômetros em um dia e uma noite.
+60|Girino|A espiral da barriga é o intestino visível.
+61|Girino|Fica igualmente à vontade na terra e na água.
+62|Girino|Nadador incansável, atravessa oceanos.
+63|Psi|Dorme dezoito horas por dia e teleporta dormindo.
+64|Psi|Emite ondas alfa que embaralham aparelhos.
+65|Psi|O QI ultrapassa cinco mil.
+66|Superpotência|Treina levantando Graveler para ficar forte.
+67|Superpotência|O cinturão contém sua força excessiva.
+68|Superpotência|Quatro braços desferem mil socos por segundo.
+69|Flor|O corpo fino se dobra sem quebrar.
+70|Mosca|Pendura-se em galhos e espera a presa.
+71|Moscas|O ácido dentro da boca dissolve tudo.
+72|Água-viva|Quase invisível na água do mar.
+73|Água-viva|Oitenta tentáculos que se esticam e prendem.
+74|Rocha|Confundido com pedra por quem sobe montanhas.
+75|Rocha|Desce ladeiras rolando sem desviar de nada.
+76|Megatônico|Troca de casca uma vez por ano.
+77|Cavalo Fogo|A crina de fogo acende uma hora após o nascimento.
+78|Cavalo Fogo|Galopa a duzentos e quarenta por hora.
+79|Lerdo|Leva cinco segundos para sentir dor.
+80|Eremita|O Shellder da cauda não solta nunca.
+81|Ímã|Flutua por antigravidade eletromagnética.
+82|Ímã|Três unidades ligadas emitem ondas de rádio.
+83|Pato Selvagem|Nunca larga o talo de alho-poró que carrega.
+84|Pássaro Gêmeo|As duas cabeças nunca dormem ao mesmo tempo.
+85|Tricabeça|Alegria, tristeza e raiva, uma em cada cabeça.
+86|Leão Marinho|Adora águas geladas abaixo de zero.
+87|Leão Marinho|Dorme boiando sob o gelo do mar.
+88|Lodo|Nasceu do lodo exposto a raios de lua.
+89|Lodo|O cheiro faz desmaiar a três quilômetros.
+90|Bivalve|A língua fica presa entre as duas conchas.
+91|Bivalve|A casca resiste até a uma bomba.
+92|Gás|Formado quase todo de gás venenoso.
+93|Gás|A língua rouba a vida de quem ela toca.
+94|Sombra|Esconde-se na sua sombra em noites de lua.
+95|Cobra de Pedra|Cava túneis a oitenta quilômetros por hora.
+96|Hipnose|Come sonhos pelo nariz.
+97|Hipnose|O pêndulo adormece qualquer um em segundos.
+98|Caranguejo|As pinças se regeneram quando arrancadas.
+99|Pinça|A pinça maior tem dez mil cavalos de força.
+100|Bola|Idêntico a uma Poké Bola — e explode.
+101|Bola|Explode ao menor estímulo, por puro tédio.
+102|Ovo|Seis cabeças se atraem por telepatia.
+103|Coqueiro|Cada cabeça pensa por conta própria.
+104|Solitário|Usa o crânio da mãe e chora à noite.
+105|Guardião de Ossos|Arremessa o osso com pontaria certeira.
+106|Chute|As pernas se esticam como molas.
+107|Soco|Desfere jabs mais rápidos que um trem-bala.
+108|Lambedor|A língua tem o dobro do comprimento do corpo.
+109|Gás Venenoso|Infla-se com gases tóxicos leves.
+110|Gás Venenoso|Dois corpos que misturam gases para explodir.
+111|Espinho|Corre em linha reta e esquece o motivo.
+112|Perfurador|O chifre gira e perfura a rocha.
+113|Ovo|Divide seus ovos nutritivos com os feridos.
+114|Cipó|As vinhas azuis se soltam e crescem de novo.
+115|Pai|Cria o filhote na bolsa por três anos.
+116|Dragão|Cospe tinta quando está em perigo.
+117|Dragão|Os espinhos das costas são venenosos.
+118|Peixe Dourado|Chamado de rainha dos rios pelas nadadeiras.
+119|Peixe Dourado|Cava ninhos no leito do rio com o chifre.
+120|Estrela|O núcleo brilha em sintonia com as estrelas.
+121|Misterioso|Dizem que o núcleo emite sinais ao espaço.
+122|Barreira|Cria paredes invisíveis com as mãos.
+123|Louva-a-deus|Move-se tão rápido que parece um borrão.
+124|Boneca Humana|Move-se com passos de dança hipnóticos.
+125|Elétrico|Aparece perto de usinas em dia de apagão.
+126|Cospe-Fogo|O corpo brilha como brasa viva.
+127|Chifre de Pinça|As pinças esmagam e arremessam a presa.
+128|Touro Selvagem|Chicoteia-se com as caudas antes de investir.
+129|Peixe|Fraco e patético — mas persistente.
+130|Atroz|Quando desperta, sua fúria arrasa cidades.
+131|Transporte|Gentil, canta ao atravessar o mar.
+132|Transformação|Copia o que vê, célula por célula.
+133|Evolução|O código genético instável abre muitos caminhos.
+134|Bolha de Água|As células lembram moléculas de água.
+135|Relâmpago|O pelo eriçado dispara agulhas elétricas.
+136|Chama|A bolsa de fogo interna chega a novecentos graus.
+137|Virtual|Feito de programa, existe no ciberespaço.
+138|Espiral|Ressuscitado de um fóssil em espiral.
+139|Espiral|Os tentáculos prendem a presa antes da mordida.
+140|Concha|Os olhos sob a casca enxergam no fundo do mar.
+141|Concha|As foices afiadas cortam e sugam a presa.
+142|Fóssil|Reviveu do âmbar com presas de serra.
+143|Dorminhoco|Só faz duas coisas: comer e dormir.
+144|Congelante|Aparece a viajantes perdidos na neve.
+145|Elétrico|Ganha poder quando atingido por raios.
+146|Chama|Cura-se mergulhando na lava.
+147|Dragão|Troca de pele continuamente enquanto cresce.
+148|Dragão|Dizem que muda o clima com as esferas do corpo.
+149|Dragão|Dá a volta ao mundo em dezesseis horas.
+150|Genético|Criado em laboratório por manipulação genética.
+151|Novas Espécies|Contém o DNA de todos os Pokémon.`;
+
+const PT_DESC = {}, PT_CAT = {};
+KANTO.split("\n").forEach(l => {
+  const [id, cat, desc] = l.split("|");
+  PT_CAT[+id] = "Pokémon " + cat;
+  PT_DESC[+id] = desc;
+});
+
+const LENDARIOS = [144,145,146,150,243,244,245,249,250,377,378,379,380,381,382,383,384,480,481,482,483,484,485,486,487,488,638,639,640,641,642,643,644,645,646,716,717,718,772,773,785,786,787,788,789,790,791,792,800,888,889,890,891,892,894,895,896,897,898,905,1001,1002,1003,1004,1007,1008,1009,1010,1014,1015,1016,1017,1024];
+const MITICOS = [151,251,385,386,489,490,491,492,493,494,647,648,649,719,720,721,801,802,807,808,809,893,1025];
+
+const PT_STAT = { hp: "PV", attack: "Ataque", defense: "Defesa", "special-attack": "Atq. especial", "special-defense": "Def. especial", speed: "Velocidade" };
+
+function titleCase(s) {
+  return String(s).split("-").map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(" ");
+}
+
+class Component extends DCLogic {
+  state = { list: [], typesById: {}, q: "", gen: 0, type: "Todos", sel: 25, detail: null, error: "", limit: 120, tema: "dia", raridade: "todos", jogoAberto: false, jogo: null, pontos: 0, sequencia: 0, recorde: 0, mudo: false };
+
+  componentDidMount() {
+    this._cache = {};
+    let tema = "dia";
+    try { tema = window.localStorage.getItem("pokedex-tema") || "dia"; } catch (e) {}
+    this.setTema(tema);
+    this.load();
+  }
+
+  novaRodada() {
+    const list = this.state.list;
+    if (!list.length) return;
+    const sorteia = () => list[Math.floor(Math.random() * list.length)];
+    const alvo = sorteia();
+    const opcoes = [alvo];
+    while (opcoes.length < 4) {
+      const c = sorteia();
+      if (!opcoes.some(o => o.id === c.id)) opcoes.push(c);
+    }
+    opcoes.sort(() => Math.random() - 0.5);
+    this.setState({ jogo: { alvo, opcoes, escolha: null } });
+  }
+
+  som(notas) {
+    try {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return;
+      this._audio = this._audio || new Ctx();
+      const ctx = this._audio;
+      if (ctx.state === "suspended") ctx.resume();
+      let t = ctx.currentTime;
+      notas.forEach(n => {
+        const osc = ctx.createOscillator(), g = ctx.createGain();
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(n[0], t);
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.exponentialRampToValueAtTime(0.16, t + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + n[1]);
+        osc.connect(g); g.connect(ctx.destination);
+        osc.start(t); osc.stop(t + n[1] + 0.02);
+        t += n[1] * 0.85;
+      });
+    } catch (e) {}
+  }
+
+  toque(tipo) {
+    if (this.state.mudo) return;
+    const trilhas = {
+      abertura: [[523.25, .16], [659.25, .16], [783.99, .16], [1046.5, .34]],
+      acerto: [[783.99, .12], [987.77, .12], [1318.5, .3]],
+      erro: [[311.13, .18], [233.08, .32]]
+    };
+    // A vinheta original do desenho é material protegido por direitos autorais —
+    // esta é uma fanfarra própria, sintetizada no navegador.
+    this.som(trilhas[tipo] || trilhas.abertura);
+  }
+
+  abrirJogo() {
+    let recorde = 0;
+    try { recorde = +(window.localStorage.getItem("pokedex-recorde") || 0); } catch (e) {}
+    this.setState({ jogoAberto: true, pontos: 0, sequencia: 0, recorde });
+    this.novaRodada();
+    this.toque("abertura");
+  }
+
+  responder(nome) {
+    const j = this.state.jogo;
+    if (!j || j.escolha) return;
+    const acertou = nome === j.alvo.name;
+    const sequencia = acertou ? this.state.sequencia + 1 : 0;
+    const recorde = Math.max(this.state.recorde, sequencia);
+    if (recorde !== this.state.recorde) { try { window.localStorage.setItem("pokedex-recorde", String(recorde)); } catch (e) {} }
+    this.setState({ jogo: Object.assign({}, j, { escolha: nome, acertou }), pontos: this.state.pontos + (acertou ? 1 : 0), sequencia, recorde });
+    this.toque(acertou ? "acerto" : "erro");
+  }
+
+  setTema(tema) {
+    this.setState({ tema });
+    try { window.localStorage.setItem("pokedex-tema", tema); } catch (e) {}
+    if (typeof document !== "undefined") document.documentElement.setAttribute("data-tema", tema);
+  }
+
+  async load() {
+    try {
+      const r = await fetch(API + "pokemon-species?limit=1025");
+      const j = await r.json();
+      const list = j.results.map((p, i) => ({ id: i + 1, name: titleCase(p.name), api: p.name }));
+      this.setState({ list });
+      this.loadDetail(this.state.sel);
+      const typesById = {};
+      await Promise.all(Object.keys(PT_TYPE).map(async t => {
+        const tr = await fetch(API + "type/" + t);
+        const tj = await tr.json();
+        tj.pokemon.forEach(e => {
+          const id = +e.pokemon.url.split("/").filter(Boolean).pop();
+          if (id > 1025) return;
+          (typesById[id] = typesById[id] || [])[e.slot - 1] = PT_TYPE[t];
+        });
+      }));
+      Object.keys(typesById).forEach(k => typesById[k] = typesById[k].filter(Boolean));
+      this.setState({ typesById });
+    } catch (e) {
+      this.setState({ error: "Não foi possível alcançar a PokéAPI agora. Verifique a conexão e recarregue a página." });
+    }
+  }
+
+  async loadDetail(id) {
+    if (this._cache[id]) { this.setState({ detail: this._cache[id] }); return; }
+    try {
+      const [sp, pk] = await Promise.all([
+        fetch(API + "pokemon-species/" + id).then(r => r.json()),
+        fetch(API + "pokemon/" + id).then(r => r.json())
+      ]);
+      const genusEs = (sp.genera.find(g => g.language.name === "es") || {}).genus || "";
+      const flavor = (sp.flavor_text_entries.find(f => f.language.name === "en") || {}).flavor_text || "";
+      const versions = [];
+      sp.flavor_text_entries.forEach(f => {
+        const v = titleCase(f.version.name);
+        if (versions.indexOf(v) < 0) versions.push(v);
+      });
+      const ch = await fetch(sp.evolution_chain.url).then(r => r.json());
+      const chain = [];
+      const walk = (node, depth) => {
+        const cid = +node.species.url.split("/").filter(Boolean).pop();
+        chain.push({ id: cid, name: titleCase(node.species.name), depth });
+        node.evolves_to.forEach(n => walk(n, depth + 1));
+      };
+      walk(ch.chain, 0);
+      const detail = {
+        id,
+        genus: PT_CAT[id] || genusEs || "Espécie do registro nacional",
+        desc: PT_DESC[id] || flavor.replace(/[\n\f\u00ad]/g, " ").trim(),
+        nota: PT_DESC[id] ? "" : "Ficha original do registro internacional, em inglês.",
+        types: (pk.types || []).map(t => PT_TYPE[t.type.name] || titleCase(t.type.name)),
+        altura: (pk.height / 10).toFixed(1).replace(".", ",") + " m",
+        peso: (pk.weight / 10).toFixed(1).replace(".", ",") + " kg",
+        api: sp.name, chain, versions,
+        stats: (pk.stats || []).map(s => ({ key: s.stat.name, value: s.base_stat }))
+      };
+      this._cache[id] = detail;
+      if (this.state.sel === id) this.setState({ detail });
+    } catch (e) { /* mantém o resumo básico */ }
+  }
+
+  pick(id) {
+    this.setState({ sel: id, detail: this._cache[id] || null });
+    this.loadDetail(id);
+    if (typeof window !== "undefined") window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  sprite(n) { return "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/" + n + ".png"; }
+  art(n) { return "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/" + n + ".png"; }
+  pad(n) { return String(n).padStart(4, "0").replace(/^0(\d{3})$/, "$1"); }
+  genOf(id) { const g = GENS.find(g => id >= g.from && id <= g.to); return g ? g.label : "—"; }
+  tags(types) { return (types || []).map((t, i) => ({ label: t, cls: i === 0 ? "tag tag-accent" : "tag tag-outline" })); }
+
+  trainersOf(api) {
+    const out = [];
+    Object.keys(TRAINERS).forEach(t => { if (TRAINERS[t].indexOf(api) > -1) out.push({ label: t }); });
+    if (!out.length) out.push({ label: "Nenhum treinador notável registrado — exemplar selvagem, capturável por qualquer treinador em campo." });
+    return out;
+  }
+
+  gamesOf(detail) {
+    if (!detail || !detail.versions.length) return [{ label: "Carregando a ficha de jogos…" }];
+    const v = detail.versions;
+    const out = v.slice(0, 8).map(x => ({ label: "Pokémon " + x }));
+    if (v.length > 8) out.push({ label: "e mais " + (v.length - 8) + " edições" });
+    return out;
+  }
+
+  renderVals() {
+    const st = this.state;
+    const list = st.list;
+    const q = st.q.trim().toLowerCase();
+    const typesById = st.typesById;
+
+    const filtered = list.filter(p => {
+      if (st.gen && (p.id < GENS[st.gen - 1].from || p.id > GENS[st.gen - 1].to)) return false;
+      if (st.raridade === "lendario" && LENDARIOS.indexOf(p.id) < 0) return false;
+      if (st.raridade === "mitico" && MITICOS.indexOf(p.id) < 0) return false;
+      const tp = typesById[p.id] || [];
+      if (st.type !== "Todos" && tp.indexOf(st.type) < 0) return false;
+      if (!q) return true;
+      return p.name.toLowerCase().indexOf(q) > -1 || String(p.id) === q.replace(/^0+/, "") ||
+        this.pad(p.id).indexOf(q) > -1 || tp.join(" ").toLowerCase().indexOf(q) > -1;
+    });
+
+    const rowBase = { display: "flex", gap: "var(--space-2)", alignItems: "center", padding: "var(--space-1) var(--space-2)", cursor: "pointer", borderRadius: "var(--radius-md)", borderLeft: "2px solid transparent" };
+    const results = filtered.slice(0, st.limit).map(p => ({
+      numStr: this.pad(p.id), name: p.name, gen: this.genOf(p.id).split(" ")[0],
+      typeText: (typesById[p.id] || []).join(" · ") || "—",
+      rowStyle: p.id === st.sel ? Object.assign({}, rowBase, { background: "var(--color-accent-100)", borderLeft: "2px solid var(--color-accent-2)" }) : rowBase,
+      sprite: this.sprite(p.id), tags: this.tags(typesById[p.id]), open: () => this.pick(p.id)
+    }));
+
+    const gens = [{ label: "Todas", short: "Todas", cls: st.gen === 0 ? "btn btn-primary" : "btn btn-ghost", pick: () => this.setState({ gen: 0, limit: 120 }) }]
+      .concat(GENS.map(g => ({ label: g.label, short: g.label.split(" · ")[0], cls: st.gen === g.n ? "btn btn-primary" : "btn btn-ghost", pick: () => this.setState({ gen: g.n, limit: 120 }) })));
+
+    const raridades = [["todos", "Todos"], ["lendario", "Lendários"], ["mitico", "Míticos"]].map(r => ({
+      label: r[1], cls: st.raridade === r[0] ? "btn btn-primary" : "btn btn-ghost",
+      pick: () => this.setState({ raridade: r[0], limit: 120 })
+    }));
+
+    const typeNames = ["Todos"].concat(Object.keys(PT_TYPE).map(k => PT_TYPE[k]).sort());
+    const types = typeNames.map(t => ({ label: t, cls: t === st.type ? "btn btn-primary" : "btn btn-ghost", pick: () => this.setState({ type: t, limit: 120 }) }));
+
+    const base = list.find(p => p.id === st.sel) || { id: st.sel, name: "Carregando…", api: "" };
+    const d = st.detail && st.detail.id === st.sel ? st.detail : null;
+    const chain = (d ? d.chain : [{ id: base.id, name: base.name, depth: 0 }]).map((c, i, arr) => ({
+      name: c.name, numStr: this.pad(c.id), sprite: this.sprite(c.id),
+      arrow: i < arr.length - 1 && arr[i + 1].depth > c.depth,
+      rule: c.id === st.sel ? "2px solid var(--color-accent-2)" : "1px solid transparent",
+      open: () => this.pick(c.id)
+    }));
+
+    const primary = d && d.types[0];
+    const inChain = (d ? d.chain : []).map(c => c.id);
+    const related = primary ? list.filter(p => (typesById[p.id] || [])[0] === primary && inChain.indexOf(p.id) < 0)
+      .sort(() => 0).slice(0, 7).map(p => ({ name: p.name, open: () => this.pick(p.id) })) : [];
+
+    const prevId = st.sel > 1 ? st.sel - 1 : 1025, nextId = st.sel < 1025 ? st.sel + 1 : 1;
+    const nameOf = id => (list.find(p => p.id === id) || {}).name || "…";
+
+    const treat = this.props.tratamentoDaImagem || "limpa";
+    const artUrl = 'url("' + this.art(st.sel) + '")';
+    const plate = {
+      wrap: treat === "halftone"
+        ? { width: "100%", aspectRatio: "1 / 1", backgroundColor: "var(--color-bg)", backgroundImage: artUrl, backgroundSize: "contain", backgroundPosition: "center", backgroundRepeat: "no-repeat", filter: "grayscale(1) contrast(1.25)" }
+        : { width: "100%", aspectRatio: "1 / 1", backgroundColor: "var(--color-bg)", backgroundImage: artUrl, backgroundSize: "contain", backgroundPosition: "center", backgroundRepeat: "no-repeat" }
+    };
+
+    return {
+      results, gens, types, raridades, count: filtered.length, empty: !st.error && list.length > 0 && filtered.length === 0,
+      total: list.length || 1025, totalLabel: (list.length || 1025) + " espécies", error: st.error, hasMore: filtered.length > st.limit,
+      showMore: () => this.setState({ limit: st.limit + 120 }),
+      onSearch: e => this.setState({ q: e.target.value, limit: 120 }),
+      goPrev: () => this.pick(prevId), goNext: () => this.pick(nextId),
+      goRandom: () => this.pick(1 + Math.floor(Math.random() * 1025)),
+      prevName: nameOf(prevId), nextName: nameOf(nextId),
+      jogoAberto: st.jogoAberto,
+      abrirJogo: () => this.abrirJogo(),
+      fecharJogo: () => this.setState({ jogoAberto: false, jogo: null }),
+      pararPropagacao: e => e.stopPropagation(),
+      somLabel: st.mudo ? "Som desligado" : "Som ligado",
+      alternarSom: () => this.setState({ mudo: !st.mudo }),
+      jogo: st.jogo ? {
+        silhueta: {
+          width: "100%", aspectRatio: "1 / 1", backgroundImage: 'url("' + this.art(st.jogo.alvo.id) + '")',
+          backgroundSize: "contain", backgroundPosition: "center", backgroundRepeat: "no-repeat",
+          filter: st.jogo.escolha ? "none" : "brightness(0) saturate(0)",
+          transition: "filter .5s ease", transform: st.jogo.escolha ? "scale(1)" : "scale(.96)"
+        },
+        opcoes: st.jogo.opcoes.map(o => ({
+          label: o.name,
+          cls: !st.jogo.escolha ? "btn btn-secondary btn-block"
+            : o.name === st.jogo.alvo.name ? "btn btn-primary btn-block"
+            : o.name === st.jogo.escolha ? "btn btn-secondary btn-block" : "btn btn-ghost btn-block",
+          escolher: () => this.responder(o.name)
+        })),
+        respondido: !!st.jogo.escolha,
+        veredito: st.jogo.escolha ? (st.jogo.acertou ? "Acertou! É " + st.jogo.alvo.name + "." : "Era " + st.jogo.alvo.name + "…") : "",
+        verNoRelatorio: () => { this.setState({ jogoAberto: false }); this.pick(st.jogo.alvo.id); },
+        proxima: () => this.novaRodada()
+      } : null,
+      placar: "Acertos " + st.pontos + " · Sequência " + st.sequencia + " · Recorde " + st.recorde,
+      plate,
+      temaLabel: st.tema === "noite" ? "Noite" : "Dia",
+      switchTrack: {
+        position: "relative", display: "inline-block", width: "58px", height: "28px", flex: "none",
+        borderRadius: "999px", cursor: "pointer", transition: "background .3s ease, border-color .3s ease",
+        border: "1px solid var(--color-neutral-300)",
+        background: st.tema === "noite" ? "var(--color-accent-200)" : "var(--color-neutral-200)"
+      },
+      switchKnob: {
+        position: "absolute", top: "3px", left: "3px", width: "20px", height: "20px", borderRadius: "999px",
+        transition: "transform .3s cubic-bezier(.4,1.4,.5,1), background .3s ease",
+        transform: st.tema === "noite" ? "translateX(30px)" : "translateX(0)",
+        background: st.tema === "noite" ? "var(--color-accent)" : "var(--color-accent-2)",
+        boxShadow: "var(--shadow-sm)"
+      },
+      toggleTema: () => this.setTema(st.tema === "noite" ? "dia" : "noite"),
+      sel: {
+        stats: (d && d.stats ? d.stats : []).map(s => ({
+          label: PT_STAT[s.key] || titleCase(s.key), value: s.value,
+          bar: { display: "block", height: "5px", width: Math.min(100, Math.round(s.value / 1.8)) + "%", background: s.value >= 100 ? "var(--color-accent-2)" : "var(--color-accent)" }
+        })),
+        name: base.name, numStr: this.pad(st.sel), gen: this.genOf(st.sel),
+        categoria: d ? d.genus : "Consultando o registro nacional…",
+        desc: d ? d.desc : "Ficha em transmissão a partir do registro nacional.",
+        nota: d ? d.nota : "",
+        altura: d ? d.altura : "—", peso: d ? d.peso : "—",
+        tags: this.tags(d ? d.types : typesById[st.sel]).concat(
+          LENDARIOS.indexOf(st.sel) > -1 ? [{ label: "Lendário", cls: "tag tag-accent-2" }] :
+          MITICOS.indexOf(st.sel) > -1 ? [{ label: "Mítico", cls: "tag tag-accent-2" }] : []),
+        chain, related, trainers: this.trainersOf(base.api || (d && d.api) || ""),
+        games: this.gamesOf(d)
+      }
+    };
+  }
+}
+
+</script>
+</body>
+</html>
